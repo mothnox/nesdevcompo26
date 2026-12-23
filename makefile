@@ -31,7 +31,7 @@ srcdir := src
 imgdir := tilesets
 
 EMU := fceux
-DEBUGEMU := /home/moth/tools/Mesen/Mesen
+DEBUGEMU := Mesen
 
 # Occasionally, you need to make "build tools", or programs that run
 # on a PC that convert, compress, or otherwise translate PC data
