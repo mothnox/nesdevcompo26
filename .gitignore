@@ -2,3 +2,4 @@ obj/
 *.nes
 *.dbg
 map.txt
+*.swp

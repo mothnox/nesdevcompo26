@@ -10,4 +10,13 @@
 ; nmi.s
 .global nmi_handler
 
+; main.s
+.global main
+
+; titlescreen.s
+.global titlescreen
+
+; util.s
+.global memset_tiny, src, dest
+
 .endif

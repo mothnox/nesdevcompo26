@@ -17,7 +17,7 @@ version := 0.0.0
 # PRG ROM.  If it gets too long for one line, you can add a backslash
 # (the \ character) at the end of the line and continue on the next.
 objlist := \
-  init irq nmi
+  init irq nmi main titlescreen util chr
 
 # Use cc65 conventions for variable names where practicable
 CA65FLAGS := -g
@@ -28,7 +28,7 @@ LD65 := $(if $(wildcard $(CC65_HOME)/bin/ld65*),$(CC65_HOME)/bin/ld65,ld65)
 
 objdir := obj/nes
 srcdir := src
-imgdir := tilesets
+imgdir := gfx
 
 EMU := fceux
 DEBUGEMU := Mesen
@@ -87,7 +87,7 @@ $(objdir)/%.o: $(objdir)/%.s
 # ensure other files are built first and to rebuild this file
 # when the other files change.
 
-$(objdir)/main.o: $(objdir)/bggfx.chr $(objdir)/spritegfx.chr
+$(objdir)/chr.o: $(objdir)/bg.chr #$(objdir)/spritegfx.chr
 
 # Rules for linking, or combining several object code files into an
 # executable program.  This uses a linker configuration file
