@@ -10,14 +10,8 @@
 #
 
 # These are used in the title of the NES program and the zip file.
-title := test
+title := nesdevcompo26
 version := 0.0.0
-
-# Space-separated list of assembly language files that make up the
-# PRG ROM.  If it gets too long for one line, you can add a backslash
-# (the \ character) at the end of the line and continue on the next.
-objlist := \
-  init irq nmi main titlescreen util chr
 
 # Use cc65 conventions for variable names where practicable
 CA65FLAGS := -g
@@ -29,6 +23,10 @@ LD65 := $(if $(wildcard $(CC65_HOME)/bin/ld65*),$(CC65_HOME)/bin/ld65,ld65)
 objdir := obj/nes
 srcdir := src
 imgdir := gfx
+
+# Space-separated list of assembly language files that make up the
+# PRG ROM.
+objlist = $(patsubst $(srcdir)/%.s,%, $(wildcard $(srcdir)/*.s))
 
 EMU := fceux
 DEBUGEMU := Mesen

@@ -1,5 +1,8 @@
+# compiled files
 obj/
 *.nes
 *.dbg
 map.txt
+
+# editor files
 *.swp
