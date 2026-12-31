@@ -36,4 +36,38 @@
 .macro load_palettes address ; load all palettes from `address`
 .endmacro
 
+; wrappers around PPUCTRL to allow changing individual bits or changing values based on current values
+
+.macro ppuctrl_st value ; set PPUCTRL to `value`
+	lda #value
+	sta ppuctrl
+	sta PPUCTRL
+.endmacro
+
+.macro ppuctrl_stx ; set PPUCTRL to x
+	stx ppuctrl
+	stx PPUCTRL
+.endmacro
+
+.macro ppuctrl_set mask ; or `mask` with PPUCTRL
+	lda ppuctrl
+	ora #mask
+	sta ppuctrl
+	sta PPUCTRL
+.endmacro
+
+.macro ppuctrl_unset mask ; unset `mask` of PPUCTRL
+	lda ppuctrl
+	and #(1^mask)
+	sta ppuctrl
+	sta PPUCTRL
+.endmacro
+
+.macro ppuctrl_toggle mask ; eor `mask` of PPUCTRL
+	lda ppuctrl
+	eor mask
+	sta ppuctrl
+	sta PPUCTRL
+.endmacro
+
 .endif

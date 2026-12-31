@@ -1,5 +1,6 @@
 .include "nes.inc"
 .include "global.inc"
+.include "macros.inc"
 
 .segment "CODE"
 .proc reset_handler
@@ -10,7 +11,7 @@
 	ldx #$ff
 	txs ; set stack pointer to $01ff
 	inx
-	stx PPUCTRL
+	ppuctrl_stx
 	stx PPUMASK
 	stx DMC_FREQ
 

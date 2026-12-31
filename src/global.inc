@@ -8,7 +8,7 @@
 .global irq_handler
 
 ; nmi.s
-.global nmi_handler
+.global nmi_handler, vblank_flag, ppuctrl
 
 ; main.s
 .global main
@@ -18,5 +18,8 @@
 
 ; util.s
 .global memset_tiny, src, dest
+
+; input.s
+.global read_input, joypad
 
 .endif

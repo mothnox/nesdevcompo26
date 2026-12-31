@@ -6,6 +6,7 @@
 .segment "CODE"
 .proc titlescreen
 ; set up titlescreen
+; NOTE: assumes we're in vblank (fine if we got here from `reset_handler`)
 	load_palette title_palette, 0
 
 	lda #$21
@@ -27,12 +28,25 @@
 	lda #PPUMASKF_BG_ENABLE
 	sta PPUMASK
 
-@loop:
+	ppuctrl_set PPUCTRLF_NMI_ENABLE
 ; display titlescreen
+
+loop:
+; wait for vblank
+wait_vblank:
+	lda vblank_flag
+	beq wait_vblank
+	lda #0
+	sta vblank_flag
+
 ; loop if no input
-
-
-	jmp @loop
+; TODO: actual menu
+	
+	lda #KEYF_A
+	bit joypad
+	beq loop
+	
+	jmp main
 .endproc
 
 .segment "RODATA"
