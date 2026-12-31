@@ -25,10 +25,10 @@
 	lda #0
 	sta PPUSCROLL
 	sta PPUSCROLL
-	lda #PPUMASKF_BG_ENABLE
+	lda #PPUMASK_BG_ENABLE
 	sta PPUMASK
 
-	ppuctrl_set PPUCTRLF_NMI_ENABLE
+	ppuctrl_set PPUCTRL_NMI_ENABLE
 ; display titlescreen
 
 loop:
@@ -42,7 +42,7 @@ wait_vblank:
 ; loop if no input
 ; TODO: actual menu
 	
-	lda #KEYF_A
+	lda #KEY_A
 	bit joypad
 	beq loop
 	

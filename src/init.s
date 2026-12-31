@@ -6,7 +6,7 @@
 .proc reset_handler
 	sei
 	cld	; clear decimal mode in case of third-party consoles
-	ldx #FRAMECNTRF_IRQ_DISABLE
+	ldx #FRAMECNTR_IRQ_DISABLE
 	stx FRAMECNTR_CTRL ; disable APU frame IRQ
 	ldx #$ff
 	txs ; set stack pointer to $01ff
